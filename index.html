@@ -2,14 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Calvin Lee Ji Ho| Software Developer</title>
+    <title>Calvin Lee | AI Solutions Architect</title>
     <link rel="icon" type="image/png" href="img/favicon.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Portfolio of Calvin Lee, Mainframe & Backend Developer">
-    
-    <meta property="og:title" content="Calvin Lee | Software Developer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Calvin Lee, AI Solutions Architect">
+    <link rel="canonical" href="https://www.calvin-lee.org/">
+
+    <meta property="og:title" content="Calvin Lee | AI Solutions Architect">
     <meta property="og:description" content="Bridging legacy mainframe architecture with modern AI.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.calvin-lee.org/">
+    <meta property="og:image" content="https://www.calvin-lee.org/img/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calvin Lee, AI Solutions Architect">
+    <meta name="twitter:card" content="summary_large_image">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -257,6 +264,47 @@
         .highlight-item.highlight-active { border-color: var(--accent); background-color: rgba(156, 39, 39, 0.02); transform: translateX(8px); }
         .highlight-item p:last-child { margin-bottom: 0; }
 
+        /* --- Secure AI Pipeline Diagram --- */
+        .pipeline { display: flex; align-items: stretch; margin: 2rem 0 1rem 0; }
+        .pipe-zone {
+            position: relative; display: flex; align-items: center; padding: 1.6rem 0.8rem 0.8rem 0.8rem;
+            border: 1px dashed var(--accent); border-radius: 12px; background: rgba(156, 39, 39, 0.02);
+        }
+        .pipe-zone.internal { flex: 3; }
+        .pipe-zone.external { flex: 1; border-color: var(--text-muted); background: transparent; }
+        .pipe-zone-label {
+            position: absolute; top: -0.65rem; left: 0.8rem; padding: 0 0.5rem; background: var(--bg-color);
+            font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); white-space: nowrap;
+        }
+        .pipe-zone.external .pipe-zone-label { color: var(--text-muted); }
+        .pipe-node {
+            flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
+            padding: 0.9rem 0.5rem; background: var(--bg-alt); border: 1px solid var(--border-light); border-radius: 8px;
+        }
+        .pipe-node i { font-size: 1.6rem; color: var(--accent); margin-bottom: 0.4rem; }
+        .pipe-node strong { font-size: 0.82rem; font-weight: 500; color: var(--text-main); line-height: 1.3; }
+        .pipe-node span { font-size: 0.72rem; color: var(--text-muted); line-height: 1.3; margin-top: 0.2rem; }
+        .pipe-node.standalone { flex: 1; align-self: center; }
+        .pipe-arrow { display: flex; align-items: center; justify-content: center; padding: 0 0.35rem; color: var(--text-muted); font-size: 1rem; flex-shrink: 0; }
+
+        /* --- Selected Work Cards --- */
+        .work-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+        .work-card {
+            position: relative; display: flex; flex-direction: column; align-items: flex-start;
+            padding: 1.6rem 1.4rem; background: var(--bg-alt); border: 1px solid var(--border-light); border-radius: 12px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .work-card:hover { border-color: var(--accent); box-shadow: 0 6px 16px rgba(0,0,0,0.04); }
+        .work-card-icon { font-size: 2rem; color: var(--accent); margin-bottom: 1rem; }
+        .work-card h3 { font-size: 1.1rem; line-height: 1.35; margin-bottom: 0.6rem; }
+        .work-card p { font-size: 0.9rem; line-height: 1.6; margin-bottom: 0; }
+        .work-card .award-trigger { margin-top: 1rem; font-size: 0.85rem; }
+        .work-card-badge {
+            position: absolute; top: 1.2rem; right: 1.2rem; display: inline-flex; align-items: center; gap: 4px;
+            font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent);
+            padding: 2px 8px; border: 1px solid rgba(156, 39, 39, 0.3); border-radius: 20px; background: rgba(156, 39, 39, 0.04);
+        }
+
         /* Static Tech Tags */
         .tech-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .tag {
@@ -387,13 +435,36 @@
         /* --- DYNAMIC OPTIMIZED CHATBOT UI --- */
         #chat-widget { position: fixed; bottom: 40px; left: 40px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-start; transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
         #chat-widget.hidden-on-scroll { transform: translateX(-150px); }
-        
+
+        /* Pill that collapses to an icon while scrolling down */
         #chat-toggle {
-            width: 55px; height: 55px; border-radius: 50%; background: var(--text-main); color: var(--bg-alt);
-            font-family: 'Shippori Mincho', serif; font-weight: 600; font-size: 1.3rem; cursor: pointer; border: none;
+            height: 52px; padding: 0 20px 0 15px; gap: 10px; border-radius: 26px; border: none; cursor: pointer;
+            background: var(--accent); color: #fff; white-space: nowrap; overflow: hidden;
+            font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.01em;
+            box-shadow: 0 8px 24px rgba(156, 39, 39, 0.28);
             animation: attentionPulse 2.5s infinite;
+            transition: padding 0.35s ease, gap 0.35s ease, background 0.2s ease, transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
         }
-        #chat-toggle:hover { background: var(--accent); animation: none; }
+        #chat-toggle i { font-size: 1.45rem; flex-shrink: 0; }
+        .chat-toggle-label { display: inline-block; max-width: 140px; opacity: 1; overflow: hidden; transition: max-width 0.35s ease, opacity 0.25s ease; }
+        #chat-widget.compact #chat-toggle { padding: 0 13px; gap: 0; }
+        #chat-widget.compact .chat-toggle-label { max-width: 0; opacity: 0; }
+        #chat-toggle:hover { background: var(--text-main); animation: none; }
+
+        /* One-time greeting bubble */
+        .chat-teaser {
+            display: none; align-items: flex-start; gap: 10px; max-width: 270px; margin-bottom: 12px;
+            padding: 0.8rem 0.9rem 0.8rem 1rem; background: var(--bg-alt); border: 1px solid var(--border-light);
+            border-radius: 12px 12px 12px 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            font-size: 0.85rem; line-height: 1.45; color: var(--text-main); cursor: pointer;
+        }
+        .chat-teaser.show { display: flex; animation: fadeIn 0.3s ease forwards; }
+        .chat-teaser strong { font-weight: 600; }
+        .chat-teaser button {
+            background: transparent; border: none; color: var(--text-muted); cursor: pointer;
+            font-size: 1rem; line-height: 1; padding: 2px; flex-shrink: 0;
+        }
+        .chat-teaser button:hover { color: var(--accent); }
         @keyframes attentionPulse { 0% { box-shadow: 0 0 0 0 rgba(156, 39, 39, 0.3); } 70% { box-shadow: 0 0 0 15px rgba(156, 39, 39, 0); } 100% { box-shadow: 0 0 0 0 rgba(156, 39, 39, 0); } }
 
         #chat-window {
@@ -493,11 +564,21 @@
             .section { grid-template-columns: 1fr; gap: 1.5rem; padding: 4rem 0; scroll-margin-top: 80px; }
             .section-label { font-size: 1.3rem; border-bottom: 1px solid var(--border-light); padding-bottom: 0.5rem; margin-bottom: 0.5rem; }
             .carousel-btn { display: none; }
+
+            .work-cards { grid-template-columns: 1fr; }
+
+            .pipeline, .pipe-zone { flex-direction: column; align-items: stretch; }
+            .pipe-zone { padding: 1.6rem 1rem 1rem 1rem; }
+            .pipe-arrow { padding: 0.35rem 0; transform: rotate(90deg); }
+            .pipe-node { flex-direction: row; text-align: left; gap: 0.8rem; padding: 0.7rem 1rem; }
+            .pipe-node i { margin-bottom: 0; }
+            .pipe-node span { margin-top: 0; margin-left: auto; text-align: right; }
             
             #audio-tab { right: 20px; width: 230px; }
             #bgm-volume { width: 70px; }
             #chat-widget { left: 20px; bottom: 20px; right: auto; align-items: flex-start; }
-            #chat-toggle { width: 50px; height: 50px; font-size: 1.2rem; }
+            #chat-toggle { height: 48px; font-size: 0.9rem; }
+            #chat-widget.compact #chat-toggle { padding: 0 12px; }
             #chat-window { width: calc(100vw - 40px); height: 55vh; max-height: 450px; }
         }
     </style>
@@ -511,11 +592,10 @@
         <div class="modal-content" onclick="event.stopPropagation()">
             <div class="modal-close" onclick="closeAwardModal()"><i class="ph ph-x"></i></div>
             <div class="modal-body">
-                <img src="img/award.jpg" alt="Maybank Appreciation Award">
+                <img src="img/award.webp" alt="Maybank Appreciation Award" width="800" height="1067" loading="lazy">
                 <div class="modal-caption">
                     <h3 class="serif">Zero Defect Stability and Resiliency</h3>
                     <p>Awarded for optimizing internal system tasks. By creating an automated monitoring system, I reduced the time required to diagnose internal program slowness from a 2-day manual process down to under an hour, empowering developers to focus purely on core development tasks.</p>
-                    <p style="margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--border-light);"><strong>2026 Performance Recognition:</strong> Awarded an exceptional 3.5-month performance bonus, significantly exceeding the standard target cap for the cohort tier based on top-rated year-end deliverables.</p>
                 </div>
             </div>
         </div>
@@ -529,23 +609,15 @@
                 <h3 class="serif" style="text-align: center; margin-bottom: 2rem; font-size: 1.5rem;">Select Resume Format</h3>
                 
                 <div class="download-options-wrapper">
-                    <a href="download/Calvin_Lee_Summary.pdf" download class="download-option">
+                    <a href="download/Calvin_Lee_CV_updated.pdf" download class="download-option">
                         <div class="download-text">
                             <span class="download-title">PDF Document</span>
-                            <span class="download-desc">High Quality (Recommended)</span>
+                            <span class="download-desc">Recommended (~225 KB)</span>
                         </div>
                         <i class="ph-light ph-file-pdf"></i>
                     </a>
                     
-                    <a href="download/Calvin_Lee_Summary_compressed.pdf" download class="download-option">
-                        <div class="download-text">
-                            <span class="download-title">Compressed PDF</span>
-                            <span class="download-desc">Smaller file size (~109 KB)</span>
-                        </div>
-                        <i class="ph-light ph-file-pdf"></i>
-                    </a>
-
-                    <a href="download/Calvin_Lee_Summary.docx" download class="download-option">
+                    <a href="download/Calvin_Lee_CV_updated.docx" download class="download-option">
                         <div class="download-text">
                             <span class="download-title">Word Document</span>
                             <span class="download-desc">Standard Editable Format</span>
@@ -559,13 +631,13 @@
 
     <header>
         <nav>
-            <div class="serif" style="font-size: 1.2rem; cursor: pointer;" onclick="window.scrollTo(0,0)">Calvin Lee Ji Ho</div>
+            <div class="serif" style="font-size: 1.2rem; cursor: pointer;" onclick="window.scrollTo(0,0)">Calvin Lee</div>
             <div class="menu-toggle" onclick="toggleMenu()"><i class="ph-light ph-list" id="menu-icon"></i></div>
             <div class="nav-links" id="nav-links">
                 <a href="#experience" onclick="closeMenu()">Experience</a>
-                <a href="#projects" onclick="closeMenu()">Projects</a>
+                <a href="#projects" onclick="closeMenu()">Selected Work</a>
                 <a href="#personal" onclick="closeMenu()">Personal Projects</a>
-                <a href="#tech" onclick="closeMenu()">Tech Stack</a>
+                <a href="#tech" onclick="closeMenu()">Technical Architecture</a>
                 <a href="#contact" onclick="closeMenu()">Contact</a>
             </div>
         </nav>
@@ -595,26 +667,27 @@
     <div class="container">
         <section class="hero reveal">
             <div class="hero-content">
-                <span class="hero-subtitle">Mainframe & Backend Developer</span>
+                <span class="hero-subtitle">AI Solutions Architect</span>
                 <h1>Bridging legacy architecture<br>with modern AI.</h1>
                 <p class="hero-text">
-                    I specialize in core banking mainframes, intelligent automation, and robust backend architectures. By combining deep knowledge of core technologies like COBOL and Assembler with modern scripting and API integrations, I build systems that push the boundaries of financial infrastructure.
+                    I architect secure integrations between legacy core banking systems and modern AI platforms. With hands-on depth in COBOL and Assembler alongside RAG tooling, LLM APIs, and secure AI pipelines, I build systems that bring modern AI into financial infrastructure without compromising on data safety.
                 </p>
                 
                 <blockquote style="margin: 2rem 0; padding-left: 1.5rem; border-left: 2px solid var(--accent); max-width: 750px;">
                     <p style="font-family: 'Shippori Mincho', serif; font-size: 1.15rem; color: var(--text-main); font-style: italic; margin-bottom: 0; line-height: 1.6;">
-                        "I view AI as a force multiplier. Instead of spending hours writing syntax from scratch, I utilize advanced AI tools to handle foundational coding. This allows me to focus my energy on what matters most: high-level program planning, architectural logic, and ensuring the project aligns perfectly with business goals."
+                        "I view AI as a force multiplier. I use advanced AI tools to handle foundational coding, which frees me to focus on what matters most: architecture, secure design, and making sure every project aligns with business goals, while I stay accountable for reviewing and owning what ships."
                     </p>
                 </blockquote>
 
                 <div class="btn-group">
                     <a href="mailto:calvinlee123456@gmail.com" class="btn magnetic">Get in Touch <i class="ph-light ph-arrow-right"></i></a>
                     <a href="#" onclick="openDownloadModal(event); return false;" class="btn btn-outline magnetic"><i class="ph-light ph-download-simple"></i> Download CV</a>
+                    <a href="#" onclick="toggleChat(event); return false;" class="btn magnetic" style="color: var(--accent);"><i class="ph-light ph-sparkle"></i> Ask My AI</a>
                 </div>
             </div>
             
             <div class="hero-portrait">
-                <img src="img/me.png" alt="Calvin Lee Portrait">
+                <img src="img/me.webp" alt="Calvin Lee Portrait" width="900" height="1350" fetchpriority="high">
             </div>
         </section>
 
@@ -622,53 +695,74 @@
             <div class="section-label reveal">Experience</div>
             <div class="section-content">
                 
-                <!-- Combined Maybank Role 1 -->
+                <!-- Maybank Role 1 -->
                 <div class="list-item reveal">
-                    <div class="meta-text">Mar 2024 — Present</div>
+                    <div class="meta-text">Jan 2026 — Present</div>
                     <h3>Maybank</h3>
-                    <p style="color: var(--text-main); font-weight: 500; margin-bottom: 1.2rem;">Full Stack / Mainframe Developer</p>
-                    
+                    <p style="color: var(--text-main); font-weight: 500; margin-bottom: 1.2rem;">AI Solutions Architect (Core Banking)</p>
+
                     <ul style="list-style: none; padding-left: 0; color: var(--text-muted); font-weight: 300;">
                         <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
                             <span style="position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></span>
-                            <strong style="color: var(--text-main); font-weight: 500;">Core AI Integration:</strong> Acted as the primary technical tester for pushing generative AI usage directly inside core banking systems, ensuring secure operation and mitigating data risks via safe placeholder testing.
+                            <strong style="color: var(--text-main); font-weight: 500;">Secure AI Integration:</strong> Architecting secure integrations between legacy core banking systems and modern platforms, and leading the evaluation of next-generation AI tools for adoption.
                         </li>
                         <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
                             <span style="position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></span>
-                            <strong style="color: var(--text-main); font-weight: 500;">Internal Web Automation:</strong> Developed confidential daily monitoring dashboards utilizing HTML, JS, and PHP, currently used by over 200 employees to streamline operations and map mainframe-to-open-system logic flows.
+                            <strong style="color: var(--text-main); font-weight: 500;">AI Vendor Consulting &amp; DevOps:</strong> Primary technical consultant for AI vendor solutions and DevOps for internal AI tools, building pipelines that connect external AI services under strict data-isolation controls.
                         </li>
                         <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
                             <span style="position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></span>
-                            <strong style="color: var(--text-main); font-weight: 500;">Zero Defect Stability & Resiliency Award:</strong> Engineered an automated monitoring system that successfully reduced the time required to diagnose internal program slowness from a 2-day manual process down to under 1 hour.
-                            
+                            <strong style="color: var(--text-main); font-weight: 500;">Data-Risk Controls:</strong> Designed deterministic parsing layers that extract business logic before any LLM step, minimising exposure of raw sensitive data to external AI providers.
                         </li>
                         <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
                             <span style="position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></span>
-                            <strong style="color: var(--text-main); font-weight: 500;">2026 Performance Recognition:</strong> Awarded an exceptional 3.5-month performance bonus, significantly exceeding the standard target cap for the cohort tier based on top-rated year-end deliverables.
+                            <strong style="color: var(--text-main); font-weight: 500;">RAG Tooling:</strong> Built internal retrieval-augmented generation (RAG) tooling to search and explain large legacy codebases.
                         </li>
-                        <div style="margin-top: 0.8rem;">
-                                <div class="award-trigger" onclick="openAwardModal()">
-                                    <i class="ph-light ph-trophy"></i> Click to view award
-                                </div>
-                            </div>
                     </ul>
                 </div>
 
-                <!-- Combined Maybank Role 2 -->
+                <!-- Maybank Role 2 -->
                 <div class="list-item reveal">
-                    <div class="meta-text">Mar 2023 — Mar 2024</div>
+                    <div class="meta-text">Mar 2023 — Present</div>
                     <h3>Maybank</h3>
-                    <p style="color: var(--text-main); font-weight: 500; margin-bottom: 1.2rem;">Mainframe Developer</p>
-                    
+                    <p style="color: var(--text-main); font-weight: 500; margin-bottom: 1.2rem;">Mainframe Developer (Assembler &amp; COBOL)</p>
+
                     <ul style="list-style: none; padding-left: 0; color: var(--text-muted); font-weight: 300;">
                         <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
                             <span style="position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></span>
-                            <strong style="color: var(--text-main); font-weight: 500;">Banking Automation & SAFE:</strong> Implemented Savings Related Projects (SAFE), managing critical mainframe functions to validate high-volume transaction conditions and ensure system stability using Assembler and COBOL.
+                            <strong style="color: var(--text-main); font-weight: 500;">Mainframe Diagnostics:</strong> Delivered a comprehensive diagnostic platform giving end-to-end visibility across the mainframe environment.
+                        </li>
+                        <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></span>
+                            <strong style="color: var(--text-main); font-weight: 500;">Automation &amp; Data Extraction:</strong> Built a personalised daily data-extraction and connection tool, and a streamlined business-to-core-banking automation system.
                         </li>
                         <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
                             <span style="position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></span>
-                            <strong style="color: var(--text-main); font-weight: 500;">Preventative Failure Analysis:</strong> Developed on request of Bank Negara & Audited By PWC to track internal system health for daily info, large quantity of data processed in house and to be converted to readable data. (Full Stack Development)
+                            <strong style="color: var(--text-main); font-weight: 500;">Transaction Validation:</strong> Implemented high-volume transaction validation functions in Assembler and COBOL to ensure system stability.
                         </li>
+                    </ul>
+                </div>
+
+                <!-- Maybank Role 3 -->
+                <div class="list-item reveal">
+                    <div class="meta-text">Mar 2023 — Mar 2024</div>
+                    <h3>Maybank</h3>
+                    <p style="color: var(--text-main); font-weight: 500; margin-bottom: 1.2rem;">Back-End Developer</p>
+
+                    <ul style="list-style: none; padding-left: 0; color: var(--text-muted); font-weight: 300;">
+                        <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></span>
+                            <strong style="color: var(--text-main); font-weight: 500;">Zero Defect Stability &amp; Resiliency Award:</strong> Built an automated monitoring system that cut diagnosis of internal system slowness from 2 days to under 1 hour.
+                        </li>
+                        <li style="margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></span>
+                            <strong style="color: var(--text-main); font-weight: 500;">Internal Web Automation:</strong> Developed full-stack dashboards (HTML, JavaScript, PHP) that turn large volumes of daily system data into readable operational views.
+                        </li>
+                        <div style="margin-top: 0.8rem;">
+                            <div class="award-trigger" onclick="openAwardModal()">
+                                <i class="ph-light ph-trophy"></i> Click to view award
+                            </div>
+                        </div>
                     </ul>
                 </div>
 
@@ -679,7 +773,7 @@
                     <p style="font-size: 0.85rem; color: var(--accent); font-weight: 400;">QS World University Rankings: #46 Globally (2021)</p>
                     
                     <h3 style="margin-top: 1.5rem;">HELP University</h3>
-                    <p>Bachelor's degree, Information Technology (2018 — 2020)</p>
+                    <p>Information Technology (Aug 2018 — Dec 2020)</p>
                 </div>
 
             </div>
@@ -689,23 +783,51 @@
             <div class="section-label reveal">Selected Work</div>
             <div class="section-content">
 
-                <div class="carousel-container reveal">
-                    <div class="carousel-btn prev magnetic" onclick="moveCarousel('project-carousel', -1)"><i class="ph-light ph-caret-left"></i></div>
-                    
-                    <div class="carousel-track-wrapper">
-                        <div class="carousel-track" id="project-carousel">
-                            <div class="carousel-slide" data-index="0" onclick="moveCarousel('project-carousel', 1)"><img src="img/1.png" alt="MconnectTwo"></div>
-                            <div class="carousel-slide" data-index="1" onclick="moveCarousel('project-carousel', 1)"><img src="img/2.png" alt="MconnectTwo"></div>
-                            <div class="carousel-slide" data-index="2" onclick="moveCarousel('project-carousel', 1)"><img src="img/4.png" alt="PFA System"></div>
-                            <div class="carousel-slide" data-index="3" onclick="moveCarousel('project-carousel', 1)"><img src="img/5.png" alt="PFA System"></div>
-                            <div class="carousel-slide" data-index="4" onclick="moveCarousel('project-carousel', 1)"><img src="img/6.png" alt="Icetool"></div>
-                        </div>
-                    </div>
+                <div class="list-item reveal" style="margin-bottom: 4rem;">
+                    <div class="meta-text">Architecture Pattern</div>
+                    <h3>Secure AI Pipeline for Legacy Core Banking</h3>
+                    <p>How I bring LLMs to legacy codebases without handing sensitive data to external providers. A deterministic, rule-based layer extracts the business logic first, so the AI only ever sees what it needs, and every result is reviewed before it ships.</p>
 
-                    <div class="carousel-btn next magnetic" onclick="moveCarousel('project-carousel', 1)"><i class="ph-light ph-caret-right"></i></div>
+                    <div class="pipeline" role="img" aria-label="Legacy codebase, then deterministic parser, then sanitised business logic, all inside a data-isolation boundary; then an external LLM or RAG step; then human review.">
+                        <div class="pipe-zone internal">
+                            <span class="pipe-zone-label">Data-isolation boundary</span>
+                            <div class="pipe-node"><i class="ph-light ph-database"></i><strong>Legacy codebase</strong><span>COBOL / Assembler</span></div>
+                            <div class="pipe-arrow"><i class="ph-light ph-arrow-right"></i></div>
+                            <div class="pipe-node"><i class="ph-light ph-funnel"></i><strong>Deterministic parser</strong><span>Rule-based, no AI</span></div>
+                            <div class="pipe-arrow"><i class="ph-light ph-arrow-right"></i></div>
+                            <div class="pipe-node"><i class="ph-light ph-shield-check"></i><strong>Business logic only</strong><span>Raw data stripped</span></div>
+                        </div>
+                        <div class="pipe-arrow"><i class="ph-light ph-arrow-right"></i></div>
+                        <div class="pipe-zone external">
+                            <span class="pipe-zone-label">External AI</span>
+                            <div class="pipe-node"><i class="ph-light ph-brain"></i><strong>LLM / RAG</strong><span>Explain &amp; search</span></div>
+                        </div>
+                        <div class="pipe-arrow"><i class="ph-light ph-arrow-right"></i></div>
+                        <div class="pipe-node standalone"><i class="ph-light ph-user-check"></i><strong>Human review</strong><span>I own what ships</span></div>
+                    </div>
                 </div>
-                
-                <div class="list-item dynamic-info reveal" id="dynamic-project-info" data-current-index="-1"></div>
+
+                <h3 class="subsection-heading serif reveal">Mainframe &amp; Internal Tools</h3>
+
+                <div class="work-cards">
+                    <div class="work-card reveal">
+                        <i class="ph-light ph-pulse work-card-icon"></i>
+                        <h3>Mainframe Diagnostics Platform</h3>
+                        <p>A comprehensive diagnostic platform giving end-to-end visibility across the mainframe environment, from system dependencies to batch schedules.</p>
+                    </div>
+                    <div class="work-card reveal">
+                        <span class="work-card-badge"><i class="ph-fill ph-trophy"></i> Award-winning</span>
+                        <i class="ph-light ph-bell-ringing work-card-icon"></i>
+                        <h3>Automated Monitoring System</h3>
+                        <p>Cut diagnosis of internal system slowness from 2 days to under 1 hour, so teams can spot and respond to issues quickly.</p>
+                        <div class="award-trigger" onclick="openAwardModal()"><i class="ph-light ph-trophy"></i> View award</div>
+                    </div>
+                    <div class="work-card reveal">
+                        <i class="ph-light ph-database work-card-icon"></i>
+                        <h3>Daily Data-Extraction Tool</h3>
+                        <p>A personalised daily data-extraction and connection tool that streamlines secure access to operational data for internal teams.</p>
+                    </div>
+                </div>
 
             </div>
         </section>
@@ -739,7 +861,7 @@
                 </div>
 
                 <div id="personal-projects-list">
-                    <h3 class="subsection-heading serif reveal" style="margin-top: 1rem;">Creative AI & Architecture</h3>
+                    <h3 class="subsection-heading serif reveal" style="margin-top: 1rem;">Creative AI & Interactive Architecture</h3>
 
                     <div class="highlight-item highlight-active reveal" data-target="0" data-tech="Python,Node.js">
                         <h3>Melo Studio</h3>
@@ -751,7 +873,7 @@
                         <p>Implementing raw capabilities from models like Llama, Deepseek, Kimi, and Qwen directly into custom applications:</p>
                         <ul class="contact-list" style="margin-top: 1.5rem;">
                             <li><a class="contact-link" href="https://stack.gt.tc/guessai/index.php?i=1" target="_blank" style="font-weight: 500;"><i class="ph-light ph-game-controller" style="color: var(--accent);"></i> AI Question Guessing Game <i class="ph-bold ph-arrow-up-right" style="font-size: 0.8rem; margin-left: 4px; color: var(--text-muted);"></i></a></li>
-                            <li><div class="non-link" style="color: var(--text-muted);"><i class="ph-light ph-discord-logo"></i> Personal Discord AI (Google Cloud, Similar to Open Claw)</div></li>
+                            <li><div class="non-link" style="color: var(--text-muted);"><i class="ph-light ph-discord-logo"></i> Google Cloud Discord Agent</div></li>
                             <li><a class="contact-link" href="#" onclick="toggleChat(event); return false;" style="font-weight: 500; border-bottom: 1px solid var(--border-light);"><i class="ph-light ph-robot" style="color: var(--accent);"></i> This website also has AI functionality, click here!</a></li>
                         </ul>
                     </div>
@@ -778,35 +900,42 @@
         </section>
 
         <section class="section" id="tech">
-            <div class="section-label reveal">Tech Stack</div>
+            <div class="section-label reveal">Technical Architecture</div>
             <div class="section-content reveal">
                 
                 <div style="margin-bottom: 2rem;">
-                    <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-main); margin-bottom: 0.8rem;">Primary Focus</h4>
+                    <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-main); margin-bottom: 0.8rem;">AI &amp; Data</h4>
                     <div class="tech-grid">
-                        <span class="tag">JCL</span>
-                        <span class="tag">COBOL</span>
-                        <span class="tag">Assembler</span>
-                        <span class="tag">SQL</span>
+                        <span class="tag">LLM APIs (Llama, DeepSeek, Kimi, Qwen)</span>
+                        <span class="tag">RAG</span>
+                        <span class="tag">Secure AI Pipelines</span>
+                        <span class="tag">Data Extraction &amp; Parsing</span>
                     </div>
                 </div>
-
-                <div>
-                    <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-main); margin-bottom: 0.8rem;">Additional Experience</h4>
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-main); margin-bottom: 0.8rem;">Engineering</h4>
                     <div class="tech-grid">
-                        <span class="tag">Node.js</span>
                         <span class="tag">Python</span>
-                        <span class="tag">PHP</span>
+                        <span class="tag">Node.js</span>
                         <span class="tag">JavaScript</span>
-                        <span class="tag">HTML/CSS</span>
+                        <span class="tag">PHP</span>
+                        <span class="tag">SQL</span>
                         <span class="tag">MongoDB</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-main); margin-bottom: 0.8rem;">Mainframe</h4>
+                    <div class="tech-grid">
+                        <span class="tag">COBOL</span>
+                        <span class="tag">Assembler</span>
+                        <span class="tag">JCL</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <section class="section reveal" id="contact" style="border-bottom: none;">
-            <div class="section-label">Connect</div>
+            <div class="section-label">Contact</div>
             <div class="section-content">
                 <ul class="contact-list">
                     <li>
@@ -826,6 +955,7 @@
                     </li>
                     <li style="margin-top: 1.5rem; display: flex; gap: 1.5rem;">
                         <a href="https://www.linkedin.com/in/calvin-lee-370382229/" target="_blank" class="social-icon magnetic" title="LinkedIn"><i class="ph-light ph-linkedin-logo"></i></a>
+                        <a href="https://github.com/RinneLee" target="_blank" class="social-icon magnetic" title="GitHub"><i class="ph-light ph-github-logo"></i></a>
                         <a href="https://wa.me/60146444059" target="_blank" class="social-icon magnetic" title="WhatsApp"><i class="ph-light ph-whatsapp-logo"></i></a>
                     </li>
                 </ul>
@@ -837,7 +967,7 @@
         </footer>
     </div>
 
-    <div id="chat-widget">
+    <div id="chat-widget" class="compact">
         <div id="chat-window">
             <div class="chat-header">
                 <span>AI Assistant</span>
@@ -847,7 +977,8 @@
                 <div class="msg msg-ai">Hello. I am the AI representing Calvin Lee's portfolio. How may I assist you regarding his experience or technical background?</div>
             </div>
             <div class="chat-suggestions">
-                <span class="suggestion-chip" onclick="sendChip('What is Calvin\'s Mainframe stack?')">Mainframe Stack</span>
+                <span class="suggestion-chip" onclick="sendChip('How does Calvin handle AI data risk?')">AI Data Risk</span>
+                <span class="suggestion-chip" onclick="sendChip('What has Calvin built with RAG?')">RAG Tooling</span>
                 <span class="suggestion-chip" onclick="sendChip('Summarize his Maybank experience')">Maybank Experience</span>
                 <span class="suggestion-chip" onclick="sendChip('Tell me about his Creative AI projects')">Creative Projects</span>
             </div>
@@ -856,28 +987,14 @@
                 <button id="send-btn" onclick="sendMessage()"><i class="ph-light ph-paper-plane-right"></i></button>
             </div>
         </div>
-        <div id="chat-toggle" class="magnetic" onclick="toggleChat(event)">AI</div>
+        <div id="chat-teaser" class="chat-teaser" onclick="toggleChat(event)">
+            <span>Hi! I'm <strong>Calvin's AI agent</strong>. Ask me about his experience, projects, or how he builds secure AI.</span>
+            <button onclick="dismissTeaser(event)" aria-label="Dismiss"><i class="ph ph-x"></i></button>
+        </div>
+        <button id="chat-toggle" class="magnetic" onclick="toggleChat(event)" aria-label="Ask my AI"><i class="ph-fill ph-chat-circle-dots"></i><span class="chat-toggle-label">Ask my AI</span></button>
     </div>
 
     <script>
-        // --- Security Checks ---
-        document.addEventListener('contextmenu', event => event.preventDefault());
-
-        document.addEventListener('keydown', function(event) {
-            if (event.key === "F12") {
-                event.preventDefault();
-            }
-            if (event.ctrlKey && event.shiftKey && event.key === "I") {
-                event.preventDefault();
-            }
-            if (event.ctrlKey && event.shiftKey && event.key === "J") {
-                event.preventDefault();
-            }
-            if (event.ctrlKey && event.key === "U") {
-                event.preventDefault();
-            }
-        });
-
         // --- Mobile Menu Logic ---
         function toggleMenu() {
             const navLinks = document.getElementById('nav-links');
@@ -1025,35 +1142,7 @@
                 }
             });
         }, { threshold: 0.3 });
-        carouselPlayObserver.observe(document.getElementById('project-carousel'));
         carouselPlayObserver.observe(document.getElementById('personal-carousel'));
-
-        // Dynamic Carousel Observers
-        const projectData = [
-            { title: "XconnectTwo", text: "<p>A centralized network intelligence and daily monitoring dashboard. Designed to visualize network dependencies, track batch schedules, and locate specific tags and relationships in real-time.</p>" }, 
-            { title: "XconnectTwo", text: "<p>A centralized network intelligence and daily monitoring dashboard. Designed to visualize network dependencies, track batch schedules, and locate specific tags and relationships in real-time.</p>" }, 
-            { title: "PFA System", text: "<p>Critical Issue & Alert Manager designed for high-availability tracking and system audits, ensuring internal teams can identify and respond to potential failures instantly.</p>" }, 
-            { title: "PFA System", text: "<p>Critical Issue & Alert Manager designed for high-availability tracking and system audits, ensuring internal teams can identify and respond to potential failures instantly.</p>" }, 
-            { title: "Icetool", text: "<p>An automated report retrieval and self-service platform, streamlining secure data access and report generation for various operational teams.</p>" }  
-        ];
-
-        const projectTrack = document.getElementById('project-carousel');
-        const projectInfoDisplay = document.getElementById('dynamic-project-info');
-
-        const projectObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const index = entry.target.dataset.index;
-                    if (projectInfoDisplay.dataset.currentIndex != index) {
-                        projectInfoDisplay.dataset.currentIndex = index;
-                        projectInfoDisplay.style.animation = 'none'; projectInfoDisplay.offsetHeight; 
-                        projectInfoDisplay.style.animation = 'textFadeIn 0.4s ease forwards';
-                        projectInfoDisplay.innerHTML = `<h3>${projectData[index].title}</h3><div style="margin-bottom: 0;">${projectData[index].text}</div>`;
-                    }
-                }
-            });
-        }, { root: projectTrack, threshold: 0.6 });
-        projectTrack.querySelectorAll('.carousel-slide').forEach(slide => projectObserver.observe(slide));
 
         // Personal Tracker
         const personalTrack = document.getElementById('personal-carousel');
@@ -1076,20 +1165,27 @@
         });
 
         // --- YouTube API Logic & Folder Tab Controls ---
-        var tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
-        var firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
+        // The player API is only loaded once the visitor opens the music tab or presses play.
         var ytPlayer;
+        var ytApiRequested = false;
+        var ytPendingPlay = false;
+
+        function loadYouTubeAPI() {
+            if (ytApiRequested) return;
+            ytApiRequested = true;
+            var tag = document.createElement('script');
+            tag.src = "https://www.youtube.com/iframe_api";
+            document.head.appendChild(tag);
+        }
+
         function onYouTubeIframeAPIReady() {
             ytPlayer = new YT.Player('yt-iframe', {
                 events: {
                     'onReady': function(event) {
-                        // Setup basic loading volume metrics cleanly without forcing autoplay sequences
-                        if (ytPlayer && ytPlayer.setVolume) {
-                            ytPlayer.setVolume(50);
-                            document.getElementById('bgm-volume').value = 50;
+                        ytPlayer.setVolume(document.getElementById('bgm-volume').value);
+                        if (ytPendingPlay) {
+                            ytPendingPlay = false;
+                            ytPlayer.playVideo();
                         }
                     },
                     'onStateChange': function(event) {
@@ -1113,6 +1209,7 @@
         function toggleBGMTab() {
             document.getElementById('audio-tab').classList.toggle('collapsed');
             removePulseAttention(); // Turn off pulse when user actively expands tab
+            loadYouTubeAPI();
         }
 
         function toggleBGM(e) {
@@ -1125,6 +1222,10 @@
                 } else {
                     ytPlayer.playVideo();
                 }
+            } else {
+                // Player not ready yet: start it as soon as the API finishes loading
+                ytPendingPlay = true;
+                loadYouTubeAPI();
             }
         }
 
@@ -1157,13 +1258,57 @@
         let lastScrollY = window.scrollY;
         const chatWidget = document.getElementById('chat-widget');
 
+        const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+
+        // The floating button rests as a compact icon. On desktop it expands to the full
+        // "Ask my AI" pill when the visitor scrolls back up (once the hero's own "Ask My AI"
+        // button is off-screen), then tucks away again after a few seconds so it never
+        // sits over content for long. On phones it slides away while scrolling down.
+        let heroCtaVisible = false;
+        let collapseTimer = null;
+        new IntersectionObserver(([entry]) => {
+            heroCtaVisible = entry.isIntersecting;
+            if (heroCtaVisible) chatWidget.classList.add('compact');
+        }).observe(document.querySelector('.hero .btn-group'));
+
+        function expandChatPill() {
+            chatWidget.classList.remove('compact');
+            clearTimeout(collapseTimer);
+            collapseTimer = setTimeout(() => { if (!isChatOpen) chatWidget.classList.add('compact'); }, 4000);
+        }
+
         window.addEventListener('scroll', () => {
             if (isChatOpen) return;
             const currentScrollY = window.scrollY;
-            if (currentScrollY > lastScrollY && currentScrollY > 50) { chatWidget.classList.add('hidden-on-scroll'); } 
-            else { chatWidget.classList.remove('hidden-on-scroll'); }
+            if (currentScrollY > lastScrollY && currentScrollY > 50) {
+                chatWidget.classList.add('compact');
+                if (isMobile()) chatWidget.classList.add('hidden-on-scroll');
+                hideTeaser();
+            } else {
+                chatWidget.classList.remove('hidden-on-scroll');
+                if (!isMobile() && !heroCtaVisible) expandChatPill();
+            }
             lastScrollY = currentScrollY;
         });
+
+        // --- One-time greeting bubble (once per browser session) ---
+        const chatTeaser = document.getElementById('chat-teaser');
+        function hideTeaser() { chatTeaser.classList.remove('show'); }
+        function dismissTeaser(e) {
+            if (e) e.stopPropagation();
+            hideTeaser();
+            try { sessionStorage.setItem('chatTeaserSeen', '1'); } catch (err) {}
+        }
+        let teaserSeen = false;
+        try { teaserSeen = sessionStorage.getItem('chatTeaserSeen') === '1'; } catch (err) {}
+        if (!teaserSeen) {
+            setTimeout(() => {
+                if (isChatOpen || chatWidget.classList.contains('hidden-on-scroll')) return;
+                chatTeaser.classList.add('show');
+                try { sessionStorage.setItem('chatTeaserSeen', '1'); } catch (err) {}
+                setTimeout(hideTeaser, 10000);
+            }, 4000);
+        }
 
         const chatWindow = document.getElementById('chat-window');
         const chatMessages = document.getElementById('chat-messages');
@@ -1174,7 +1319,7 @@
             if(e) e.stopPropagation(); 
             isChatOpen = !isChatOpen;
             chatWindow.style.display = isChatOpen ? 'flex' : 'none';
-            if(isChatOpen) { inputField.focus(); chatWidget.classList.remove('hidden-on-scroll'); }
+            if(isChatOpen) { inputField.focus(); chatWidget.classList.remove('hidden-on-scroll', 'compact'); hideTeaser(); }
         }
 
         document.addEventListener('click', (event) => {

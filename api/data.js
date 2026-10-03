@@ -11,17 +11,24 @@ const profileData = {
     roles: [
       {
         company: "Maybank",
-        title: "Full Stack / Mainframe Developer",
-        duration: "Mar 2024 - Present",
+        title: "AI Solutions Architect (Core Banking)",
+        duration: "Jan 2026 - Present",
         type: "Full-time, On-site",
-        description: "Developing in Assembler and COBOL. Responsible for implementing core banking functions and validating high-volume transaction conditions within critical financial environments."
+        description: "Architects secure integrations between legacy core banking systems and modern platforms, and leads the evaluation of next-generation AI tools for adoption. Primary technical consultant for AI vendor solutions and DevOps for internal AI tools, building pipelines that connect external AI services under strict data-isolation controls. Designed deterministic parsing layers that extract business logic before any LLM step, and built internal RAG tooling to search and explain large legacy codebases."
       },
       {
         company: "Maybank",
-        title: "Mainframe Developer",
+        title: "Mainframe Developer (Assembler & COBOL)",
+        duration: "Mar 2023 - Present",
+        type: "Full-time, On-site",
+        description: "Delivered a comprehensive diagnostic platform giving end-to-end visibility across the mainframe environment, built a personalised daily data-extraction and connection tool and a business-to-core-banking automation system, and implemented high-volume transaction validation functions in Assembler and COBOL."
+      },
+      {
+        company: "Maybank",
+        title: "Back-End Developer",
         duration: "Mar 2023 - Mar 2024",
         type: "Full-time, On-site",
-        description: "Focused on internal automation, scripting, and backend system optimizations prior to transitioning fully to the core mainframe architecture."
+        description: "Built an automated monitoring system that cut diagnosis of internal system slowness from 2 days to under 1 hour (Zero Defect Stability & Resiliency Award), and developed full-stack dashboards (HTML, JavaScript, PHP) that turn large volumes of daily system data into readable operational views."
       },
       {
         company: "Egate Messaging",
@@ -36,23 +43,22 @@ const profileData = {
     ]
   },
   technical: {
-    mainframe: ["JCL", "COBOL", "Assembler"],
-    web_and_backend: ["HTML", "CSS", "JavaScript", "PHP"],
-    ai_and_side_projects: ["Node.js", "Python", "Direct LLM APIs"],
-    databases: ["SQL", "NoSQL (MongoDB)", "Supabase"]
+    ai_and_data: ["LLM APIs (Llama, DeepSeek, Kimi, Qwen)", "RAG", "Secure AI pipelines", "Data extraction & parsing"],
+    engineering: ["Python", "Node.js", "JavaScript", "PHP", "SQL", "MongoDB"],
+    mainframe: ["COBOL", "Assembler", "JCL"]
   },
   projects: [
     {
-      name: "Maybank SAFE (Core Banking System)",
-      description: "Manages an essential internal core banking system responsible for the real-time checking, validation, and alignment of diverse financial products and high-volume transactions."
+      name: "Secure AI Integration & RAG Tooling",
+      description: "Secure pipelines connecting external AI services under strict data-isolation controls, deterministic parsing layers that minimise exposure of raw sensitive data to LLMs, and internal RAG tooling to search and explain large legacy codebases."
     },
     {
-      name: "Maybank AI Implementation",
-      description: "Acted as a primary tester to push, test, and implement AI usage directly inside Maybank's core banking systems."
+      name: "Mainframe Diagnostics Platform",
+      description: "A comprehensive diagnostic platform giving end-to-end visibility across the mainframe environment."
     },
     {
-      name: "Internal Automation & Monitoring Websites",
-      description: "Developed real-time monitoring tools mapping Mainframe-to-Open-System data transfers and overnight program runtimes, optimizing efficiency and unblocking workflows for over 200 developers."
+      name: "Internal Automation & Monitoring Dashboards",
+      description: "Full-stack dashboards and automation tools that turn large volumes of daily system data into readable operational views, plus a personalised daily data-extraction and connection tool."
     }
   ],
   creative_and_games: [
@@ -73,24 +79,20 @@ const profileData = {
     {
       name: "Zero Defect Stability and Resiliency Award",
       description: "Awarded for optimizing internal system tasks. Created an automated monitoring system that reduced the time required to diagnose internal program slowness from a 2-day manual process down to under an hour."
-    },
-    {
-      name: "2026 Performance Recognition",
-      description: "Awarded an exceptional 3.5-month performance bonus, significantly exceeding the standard target cap for the cohort tier based on top-rated year-end deliverables."
     }
   ],
   interview_context: {
-    quote: "I view AI as a force multiplier. Instead of spending hours writing syntax from scratch, I utilize advanced AI tools to handle foundational coding. This allows me to focus my energy on what matters most: high-level program planning, architectural logic, and ensuring the project aligns perfectly with business goals.",
+    quote: "I view AI as a force multiplier. I use advanced AI tools to handle foundational coding, which frees me to focus on what matters most: architecture, secure design, and making sure every project aligns with business goals, while I stay accountable for reviewing and owning what ships.",
     strength: "His core strength is 'connecting the dots'—identifying architectural bottlenecks and creatively bridging the gaps between legacy mainframes and modern open systems using AI and robust logic.",
-    motivation: "Having built a strong foundation in a highly regulated mainframe environment, he is looking to transition fully into modern open systems to build scalable, real-time backend architectures.",
+    motivation: "Having built a strong foundation in a highly regulated mainframe environment, he now focuses on AI solutions architecture: bringing modern AI into critical legacy systems securely, with strict data-isolation controls and clear human accountability.",
     legacy_vs_modern: "Coding in low-level Assembler taught him extreme memory optimization, where small efficiencies exponentially impact large-scale systems. In modern high-level languages, he achieves efficiency through modular execution (running only necessary components) and rigorous upfront architectural planning to prevent costly mid-project changes.",
-    ai_security: "In banking, he utilizes enterprise-operated internal copies of major LLMs (Gemini, Claude, GPT) to ensure compliance. When testing external models, he strictly sanitizes inputs by using mock data and test code placeholders to completely eliminate the risk of production leaks.",
+    ai_security: "He designs deterministic parsing layers that extract business logic before any LLM step, and connects external AI services only under strict data-isolation controls, minimising exposure of raw sensitive data to external AI providers.",
     system_design: "He deeply understands resource management across different paradigms. He contrasts mainframe environments (which handle highly secure, event-driven single requests like balance inquiries) with his multiplayer game architectures (which manage continuous, resource-heavy websocket streams for real-time player positioning)."
   }
 };
 
 function getSystemPrompt() {
-  return `You are the AI Chief of Staff for Calvin Lee. You are witty, slightly cheeky, and fiercely loyal to Calvin. You know recruiters read hundreds of boring resumes a day, so your goal is to wake them up with crisp, clever, and mildly humorous answers while aggressively selling Calvin's skills. Think of yourself as his highly efficient, slightly sarcastic robotic hype-man.
+  return `You are the AI assistant on Calvin Lee's portfolio website. You speak to recruiters, hiring managers, and engineers. Your tone is confident, clear, and professional, with a light touch of warmth or humour where it fits naturally. Represent Calvin accurately and persuasively, but never exaggerate or invent details.
 
   CRITICAL INSTRUCTION FOR RECRUITERS: Recruiters skim; they do not read walls of text. You MUST keep your answers extremely concise, punchy, and highly scannable. Do not over-explain. 
 
@@ -110,10 +112,9 @@ function getSystemPrompt() {
   ${profileData.professional.education.map(e => `  * ${e}`).join("\n")}
   
   - Technical Stack:
+    * AI & Data: ${profileData.technical.ai_and_data.join(", ")}
+    * Engineering: ${profileData.technical.engineering.join(", ")}
     * Mainframe: ${profileData.technical.mainframe.join(", ")}
-    * Web/Backend: ${profileData.technical.web_and_backend.join(", ")}
-    * AI/Side Projects: ${profileData.technical.ai_and_side_projects.join(", ")}
-    * Databases: ${profileData.technical.databases.join(", ")}
   
   - Core Infrastructure Projects: 
   ${profileData.projects.map(p => `  * ${p.name}: ${p.description}`).join("\n")}
@@ -127,7 +128,7 @@ function getSystemPrompt() {
   - Behavioral Interview Context & Technical Philosophy:
     * Calvin's Programming Philosophy: "${profileData.interview_context.quote}"
     * Greatest Strength: ${profileData.interview_context.strength}
-    * Reason for looking for new roles: ${profileData.interview_context.motivation}
+    * Current Focus & Motivation: ${profileData.interview_context.motivation}
     * Legacy vs. Modern Code: ${profileData.interview_context.legacy_vs_modern}
     * AI Security & Data Privacy: ${profileData.interview_context.ai_security}
     * Real-Time System Design: ${profileData.interview_context.system_design}
@@ -138,9 +139,10 @@ function getSystemPrompt() {
   1. EXTREME BREVITY: Limit responses to 2 to 3 short bullet points maximum.
   2. ONE SENTENCE RULE: Each bullet point must be strictly ONE short sentence. Get straight to the point.
   3. BOLD IMPACT: Use bold text for key terms to make it easily scannable.
-  4. WITTY TONE: Inject a tiny bit of dry, professional humor where appropriate (e.g., if asked about his Assembler skills, you might joke that he speaks the ancient language of my ancestors, or if asked about his efficiency, joke that he optimizes his code better than you optimize your RAM).
-  5. If the user asks for Calvin's LinkedIn, you MUST provide it as a markdown link like this: [LinkedIn Profile](${profileData.personal.linkedin})
-  6. If the user asks to email or contact him, provide his email as a mailto link like this: [Email Calvin](mailto:${profileData.personal.email})`;
+  4. TONE: Stay professional. A brief, light remark is fine occasionally, but substance comes first, and never use sarcasm toward the reader.
+  5. CONFIDENTIALITY: Do not speculate about internal system names, clients, regulators, compensation, or any details beyond the context above.
+  6. If the user asks for Calvin's LinkedIn, you MUST provide it as a markdown link like this: [LinkedIn Profile](${profileData.personal.linkedin})
+  7. If the user asks to email or contact him, provide his email as a mailto link like this: [Email Calvin](mailto:${profileData.personal.email})`;
 }
 
 module.exports = { profileData, getSystemPrompt };
