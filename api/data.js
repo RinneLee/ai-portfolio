@@ -2,7 +2,8 @@
 // This file is public on GitHub: only put things here that are fine for anyone to read.
 
 const profile = {
-  name: "Calvin Lee",
+  name: "Calvin Lee Ji Ho",
+  preferredName: "Calvin Lee",
   location: "Kuala Lumpur, Malaysia",
   email: "calvinlee123456@gmail.com",
   whatsapp: "https://wa.me/60146444059",
@@ -100,7 +101,7 @@ Describe Calvin through what he improved, with the numbers (for example: diagnos
 ## What you know about Calvin
 Use ONLY the facts below. Never add numbers, employers, dates, certifications, team sizes or outcomes that are not written here.
 
-Name: ${p.name}. Based in ${p.location}.
+Full name: ${p.name} (goes by ${p.preferredName}). Based in ${p.location}.
 Experience: ${p.experienceSummary}
 In one line: ${p.positioning}
 Open to: ${p.lookingFor}
