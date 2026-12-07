@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>CV preview</title>
+    <!-- Local-only preview (scripts/ is not deployed). Draws the CV PDF and redraws it whenever the file changes. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        body { margin: 0; background: #4a4d50; font-family: system-ui, sans-serif; }
+        .bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 14px; align-items: center; padding: 8px 14px; background: #2f3133; color: #fff; font-size: 13px; }
+        .bar select { font: inherit; padding: 3px 6px; }
+        .bar span { opacity: .75; }
+        #pages { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px; }
+        canvas { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.45); width: min(100%, 900px); height: auto; }
+    </style>
+</head>
+<body>
+    <div class="bar">
+        <strong>CV preview</strong>
+        <select id="file">
+            <option value="/download/Calvin_Lee_CV_updated.pdf">Main CV (website, ATS)</option>
+            <option value="/scripts/preview/Calvin_Lee_CV_AI_Product.pdf">AI product CV</option>
+        </select>
+        <span id="status">Loading</span>
+    </div>
+    <div id="pages"></div>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const sel = document.getElementById('file');
+        const pagesEl = document.getElementById('pages');
+        const status = document.getElementById('status');
+        let lastSig = '';
+
+        function signature(buf) {
+            const b = new Uint8Array(buf); let h = b.length;
+            for (let i = 0; i < b.length; i += 97) h = (h * 31 + b[i]) >>> 0;
+            return sel.value + ':' + h;
+        }
+
+        async function draw(force) {
+            try {
+                const res = await fetch(sel.value + '?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) { status.textContent = 'File not found yet'; return; }
+                const buf = await res.arrayBuffer();
+                const sig = signature(buf);
+                if (!force && sig === lastSig) return;
+                lastSig = sig;
+                const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+                const canvases = [];
+                for (let n = 1; n <= pdf.numPages; n++) {
+                    const page = await pdf.getPage(n);
+                    const viewport = page.getViewport({ scale: 2 });
+                    const c = document.createElement('canvas');
+                    c.width = viewport.width; c.height = viewport.height;
+                    await page.render({ canvasContext: c.getContext('2d'), viewport }).promise;
+                    canvases.push(c);
+                }
+                pagesEl.replaceChildren(...canvases);
+                status.textContent = `${pdf.numPages} page${pdf.numPages > 1 ? 's' : ''}, updated ${new Date().toLocaleTimeString()}`;
+            } catch (e) { status.textContent = 'Could not draw the PDF: ' + e.message; }
+        }
+        sel.addEventListener('change', () => draw(true));
+        draw(true);
+        setInterval(() => draw(false), 2000);
+    </script>
+</body>
+</html>

@@ -30,11 +30,17 @@ module.exports = async function handler(req, res) {
     rateLimitMap.set(ip, { count: 1, startTime: currentTime });
   }
 
-  const { message } = req.body;
+  const { message, history } = req.body || {};
 
-  if (!message) {
+  if (!message || typeof message !== 'string') {
     return res.status(400).json({ error: 'Message is required' });
   }
+
+  // Keep the last few turns so follow-up questions make sense. Only plain user/assistant text, capped in size.
+  const pastTurns = (Array.isArray(history) ? history : [])
+    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+    .slice(-8)
+    .map(m => ({ role: m.role, content: m.content.slice(0, 2000) }));
 
   try {
     // 2. AI RESPONSE STREAMING
@@ -48,10 +54,11 @@ module.exports = async function handler(req, res) {
         model: 'deepseek-chat',
         messages: [
           { role: 'system', content: getSystemPrompt() },
-          { role: 'user', content: message }
+          ...pastTurns,
+          { role: 'user', content: message.slice(0, 1000) }
         ],
-        stream: true, // Enabled Streaming
-        temperature: 0.65 // Added interpretive creativity boost
+        stream: true,
+        temperature: 0.3 // Low, so it sticks to the facts instead of improvising
       })
     });
 
