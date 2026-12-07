@@ -148,26 +148,9 @@
         .hero-since { font-size: 16px; line-height: 1.5; color: var(--graphite); max-width: 50ch; margin: 4px 0 0; }
         .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
 
-        /* ---------- Highlights (hero, right) ---------- */
-        /* Portrait with floating highlight cards */
+        /* ---------- Hero portrait, standing on the line ---------- */
         .hero-visual { position: relative; align-self: end; height: clamp(480px, 46vw, 620px); }
         .hero-portrait { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; max-width: none; }
-        .float-cards { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
-        .float-card {
-            position: absolute; width: 232px; padding: 12px 15px 13px; border-radius: 14px; pointer-events: auto;
-            background: rgba(255, 255, 255, 0.82);
-            -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3);
-            box-shadow: 0 0 0 1px rgba(205, 213, 207, 0.75), 0 16px 36px -18px rgba(23, 32, 28, 0.45);
-            animation: cardIn .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) both;
-        }
-        .float-card strong { display: flex; align-items: center; gap: 7px; font: 600 20px/1.15 var(--cond); letter-spacing: -0.01em; }
-        .float-card span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: var(--graphite); }
-        .float-card .gold { width: 18px; height: 18px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.95 6.15 6.75.85-4.95 4.65 1.3 6.7L12 17.45l-6.05 3.3 1.3-6.7L2.3 9.4l6.75-.85z' fill='%23F5B800' stroke='%239C2727' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain; }
-        .float-card.c1 { top: 20%; left: 0; }
-        .float-card.c2 { top: 40%; right: 0; }
-        .float-card.c3 { top: 62%; left: 3%; }
-        .float-card.c4 { bottom: 5%; right: 3%; }
-        @keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
         /* ---------- Sections ---------- */
         .section {
@@ -387,8 +370,6 @@
             .hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
             .hero-copy { padding-bottom: 0; }
             .hero-visual { height: auto; display: flex; flex-direction: column; gap: 22px; }
-            .float-cards { position: static; order: -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-            .float-card { position: static; width: auto; }
             .hero-portrait { position: static; transform: none; height: auto; width: min(260px, 62%); margin: 0 auto; }
             .hero-lead { max-width: 24ch; }
             .small-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -419,9 +400,6 @@
             .hero-company { font-size: 15px; }
             .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
             .hero-actions .btn-quiet { flex: 0 0 auto; }
-            .float-card { padding: 11px 12px; }
-            .float-card strong { font-size: 17px; }
-            .float-card span { font-size: 13px; }
             #chat-widget { right: 16px; bottom: 16px; }
             .wa-float { left: 16px; bottom: 16px; }
             .wa-label { display: none; }
@@ -478,12 +456,6 @@
 
                 <div class="hero-visual">
                     <img class="hero-portrait" src="img/me-portrait.webp" alt="Calvin Lee" width="527" height="924" fetchpriority="high">
-                    <ul class="float-cards" aria-label="Highlights">
-                        <li class="float-card c1" style="--d: .2s"><strong><i class="gold" aria-hidden="true"></i>Built in-house</strong><span>Code-to-documentation platform that competes with vendor systems <b class="key">priced in the millions</b>.</span></li>
-                        <li class="float-card c2" style="--d: .35s"><strong><i class="gold" aria-hidden="true"></i>1 week to 1 hour</strong><span>Slowdown diagnosis time, cut with a live monitoring tool.</span></li>
-                        <li class="float-card c3" style="--d: .5s"><strong>100+ users each</strong><span>On 2 internal automation tools.</span></li>
-                        <li class="float-card c4" style="--d: .65s"><strong><i class="gold" aria-hidden="true"></i>Under 1 month</strong><span>From request to a working AI intake prototype.</span></li>
-                    </ul>
                 </div>
             </section>
 
